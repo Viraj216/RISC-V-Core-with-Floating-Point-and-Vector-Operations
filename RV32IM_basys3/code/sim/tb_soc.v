@@ -9,7 +9,7 @@ module tb_soc;
    wire [3:0] VGA_R, VGA_G, VGA_B; wire VGA_HS, VGA_VS;
    wire SD_CS, SD_MOSI, SD_SCK;
 
-   SOC #(.BOOT_FROM_SD(0)) dut (
+   SOC #(.BOOT_FROM_SD(0), .UART_BOOT(0)) dut (
       .CLK(CLK), .RESET(RESET), .LEDS(LEDS), .SW(16'h0), .BTN(4'h0), .RXD(1'b1), .TXD(TXD),
       .VGA_R(VGA_R), .VGA_G(VGA_G), .VGA_B(VGA_B), .VGA_HS(VGA_HS), .VGA_VS(VGA_VS),
       .SD_CS(SD_CS), .SD_MOSI(SD_MOSI), .SD_MISO(1'b1), .SD_SCK(SD_SCK));

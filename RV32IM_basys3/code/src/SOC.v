@@ -9,6 +9,7 @@
 //                   the processor starts at address 0.
 module SOC #(
     parameter BOOT_FROM_SD = 0,
+    parameter UART_BOOT    = 1,       // hold the CPU until a UART image checks out
     parameter CLK_HZ       = 25000000, // 25 MHz cpu clk
     parameter RAM_INIT     = "firmware.hex",
     parameter ROM_INIT     = "bootrom.hex"
@@ -35,7 +36,9 @@ module SOC #(
 
    wire clk;
    wire resetn;
-   wire reset = !resetn;      // the processor and peripherals use active-high reset
+   wire board_reset = !resetn; // button, PLL lock, and the stretch counter
+   wire reset = board_reset;   // peripherals, including the UART
+   wire cpu_reset;
 
    Clockworks CW(
      .CLK(CLK),
@@ -45,12 +48,17 @@ module SOC #(
    );
 
    wire [31:0] imem_addr;
+   wire        cpu_imem_en;
    wire        imem_en;
    wire [31:0] imem_rdata;
+   wire [31:0] cpu_mem_addr;
    wire [31:0] mem_addr;
    wire [31:0] mem_rdata;
+   wire        cpu_mem_read;
    wire        mem_read_signal;
+   wire [31:0] cpu_mem_wdata;
    wire [31:0] mem_wdata;
+   wire [3:0]  cpu_mem_wmask;
    wire [3:0]  mem_wmask;
    wire        halted;
 
@@ -58,15 +66,15 @@ module SOC #(
       .RESET_ADDR(BOOT_FROM_SD ? 32'h00800000 : 32'h00000000)
    ) CPU(
       .clk(clk),
-      .reset(reset),
+      .reset(cpu_reset),
       .imem_addr(imem_addr),
-      .imem_en(imem_en),
+      .imem_en(cpu_imem_en),
       .imem_rdata(imem_rdata),
-      .mem_addr(mem_addr),
+      .mem_addr(cpu_mem_addr),
       .mem_rdata(mem_rdata),
-      .mem_read_signal(mem_read_signal),
-      .mem_wdata(mem_wdata),
-      .mem_wmask(mem_wmask),
+      .mem_read_signal(cpu_mem_read),
+      .mem_wdata(cpu_mem_wdata),
+      .mem_wmask(cpu_mem_wmask),
       .halted(halted)
    );
 
@@ -141,7 +149,8 @@ module SOC #(
 
    // LEDs
    always @(posedge clk) begin
-      if (reset) LEDS <= 16'b0;
+      if (board_reset) LEDS <= 16'b0;
+      else if (loading) LEDS <= ld_err ? 16'h00E0 : (ld_state == LD_WAIT ? 16'h0001 : 16'h0002);
       else if (io_write & mem_wordaddr[IO_LEDS_bit]) LEDS <= mem_wdata[15:0];
    end
 
@@ -172,9 +181,115 @@ module SOC #(
       .i_uart_rx(RXD),
       .rx_data(uart_rx_data),
       .rx_valid(uart_rx_valid),
-      .rx_pop(io_read & mem_wordaddr[IO_UART_DAT_bit]),
+      .rx_pop(loading ? ld_pop : (io_read & mem_wordaddr[IO_UART_DAT_bit])),
       .overrun(uart_rx_overrun)
    );
+
+   // ---------------- UART boot loader ----------------
+   // The core stays in reset while this state machine writes the image.
+   // One accepted byte is popped, then held on the data port for the cycle
+   // in which the RAM commits it.
+   localparam [2:0] LD_WAIT = 3'd0;
+   localparam [2:0] LD_LEN  = 3'd1;
+   localparam [2:0] LD_DATA = 3'd2;
+   localparam [2:0] LD_CSUM = 3'd3;
+
+   reg [2:0]  ld_state;
+   reg [1:0]  ld_leni;
+   reg [31:0] ld_len;
+   reg [31:0] ld_addr;
+   reg [7:0]  ld_xor;
+   reg        ld_run;
+   reg        ld_err;
+   reg        ld_pop;
+   reg [31:0] ld_waddr;
+   reg [31:0] ld_wdata;
+   reg [3:0]  ld_wmask;
+
+   wire        loading     = UART_BOOT & !ld_run;
+   wire [31:0] ld_len_next = {uart_rx_data, ld_len[31:8]};
+   wire        ld_len_ok   = (ld_len_next != 32'd0) && (ld_len_next[1:0] == 2'b00) &&
+                             (ld_len_next <= 32'd65536);
+
+   assign cpu_reset       = board_reset | (UART_BOOT & !ld_run);
+   assign imem_en         = cpu_imem_en & !loading;
+   assign mem_addr        = loading ? ld_waddr : cpu_mem_addr;
+   assign mem_wdata       = loading ? ld_wdata : cpu_mem_wdata;
+   assign mem_wmask       = loading ? ld_wmask : cpu_mem_wmask;
+   assign mem_read_signal = loading ? 1'b0 : cpu_mem_read;
+
+   always @(posedge clk) begin
+      if (board_reset) begin
+         ld_state <= LD_WAIT;
+         ld_leni  <= 2'd0;
+         ld_len   <= 32'd0;
+         ld_addr  <= 32'd0;
+         ld_xor   <= 8'd0;
+         ld_run   <= 1'b0;
+         ld_err   <= 1'b0;
+         ld_pop   <= 1'b0;
+         ld_waddr <= 32'd0;
+         ld_wdata <= 32'd0;
+         ld_wmask <= 4'b0;
+      end else if (loading) begin
+         if (ld_wmask != 4'b0) begin
+            ld_wmask <= 4'b0;
+            ld_pop   <= 1'b0;
+         end else if (ld_pop) begin
+            ld_pop <= 1'b0;
+         end else if (uart_rx_overrun) begin
+            ld_state <= LD_WAIT;
+            ld_err   <= 1'b1;
+            ld_leni  <= 2'd0;
+         end else if (uart_rx_valid) begin
+            ld_pop <= 1'b1;
+            case (ld_state)
+               LD_WAIT: begin
+                  if (uart_rx_data == 8'h4C) begin
+                     ld_state <= LD_LEN;
+                     ld_leni  <= 2'd0;
+                     ld_len   <= 32'd0;
+                     ld_xor   <= 8'd0;
+                     ld_addr  <= 32'd0;
+                     ld_err   <= 1'b0;
+                  end
+               end
+               LD_LEN: begin
+                  ld_len <= ld_len_next;
+                  if (ld_leni == 2'd3) begin
+                     if (ld_len_ok) ld_state <= LD_DATA;
+                     else begin
+                        ld_state <= LD_WAIT;
+                        ld_err   <= 1'b1;
+                     end
+                  end
+                  ld_leni <= ld_leni + 2'd1;
+               end
+               LD_DATA: begin
+                  ld_waddr <= ld_addr;
+                  ld_wdata <= {4{uart_rx_data}};
+                  ld_wmask <= 4'b0001 << ld_addr[1:0];
+                  ld_xor   <= ld_xor ^ uart_rx_data;
+                  ld_addr  <= ld_addr + 32'd1;
+                  if (ld_addr + 32'd1 == ld_len) ld_state <= LD_CSUM;
+               end
+               LD_CSUM: begin
+                  if (uart_rx_data == ld_xor) begin
+                     ld_run <= 1'b1;
+                     ld_err <= 1'b0;
+                  end else begin
+                     ld_state <= LD_WAIT;
+                     ld_err   <= 1'b1;
+                  end
+               end
+               default: ld_state <= LD_WAIT;
+            endcase
+         end
+      end else begin
+         ld_pop   <= 1'b0;
+         ld_wmask <= 4'b0;
+      end
+   end
 
    // SPI (SD card)
    localparam integer SPI_DIV_RESET_I = (CLK_HZ + 799999) / 800000 - 1;
