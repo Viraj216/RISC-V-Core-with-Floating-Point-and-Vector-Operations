@@ -10,7 +10,7 @@
 module SOC #(
     parameter BOOT_FROM_SD = 0,
     parameter CLK_HZ       = 25000000, // 25 MHz cpu clk
-    parameter RAM_INIT     = "firmware.hex",
+    parameter RAM_INIT     = "demo.hex",
     parameter ROM_INIT     = "bootrom.hex"
 ) (
     input         CLK,        // 100 MHz

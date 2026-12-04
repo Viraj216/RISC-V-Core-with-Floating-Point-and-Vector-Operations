@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_vga_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_vga" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000000 ms"></ZoomStartTime>
+      <ZoomEndTime time="40.000000001 ms"></ZoomEndTime>
+      <Cursor1Time time="40.000000000 ms"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="404"></NameColumnWidth>
+      <ValueColumnWidth column_width="190"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="62" />
+   <wvobject fp_name="/tb_vga/pix_clk" type="logic">
+      <obj_property name="ElementShortName">pix_clk</obj_property>
+      <obj_property name="ObjectShortName">pix_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/pll_locked" type="logic">
+      <obj_property name="ElementShortName">pll_locked</obj_property>
+      <obj_property name="ObjectShortName">pll_locked</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/clk100" type="logic">
+      <obj_property name="ElementShortName">clk100</obj_property>
+      <obj_property name="ObjectShortName">clk100</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/clk_fb" type="logic">
+      <obj_property name="ElementShortName">clk_fb</obj_property>
+      <obj_property name="ObjectShortName">clk_fb</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/clk_pll" type="logic">
+      <obj_property name="ElementShortName">clk_pll</obj_property>
+      <obj_property name="ObjectShortName">clk_pll</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/rst_cnt" type="array">
+      <obj_property name="ElementShortName">rst_cnt[3:0]</obj_property>
+      <obj_property name="ObjectShortName">rst_cnt[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/rst" type="logic">
+      <obj_property name="ElementShortName">rst</obj_property>
+      <obj_property name="ObjectShortName">rst</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vga_hs" type="logic">
+      <obj_property name="ElementShortName">vga_hs</obj_property>
+      <obj_property name="ObjectShortName">vga_hs</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vga_vs" type="logic">
+      <obj_property name="ElementShortName">vga_vs</obj_property>
+      <obj_property name="ObjectShortName">vga_vs</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vga_r" type="array">
+      <obj_property name="ElementShortName">vga_r[3:0]</obj_property>
+      <obj_property name="ObjectShortName">vga_r[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vga_g" type="array">
+      <obj_property name="ElementShortName">vga_g[3:0]</obj_property>
+      <obj_property name="ObjectShortName">vga_g[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vga_b" type="array">
+      <obj_property name="ElementShortName">vga_b[3:0]</obj_property>
+      <obj_property name="ObjectShortName">vga_b[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/unused_rdata" type="array">
+      <obj_property name="ElementShortName">unused_rdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">unused_rdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/k" type="array">
+      <obj_property name="ElementShortName">k[31:0]</obj_property>
+      <obj_property name="ObjectShortName">k[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/visible" type="logic">
+      <obj_property name="ElementShortName">visible</obj_property>
+      <obj_property name="ObjectShortName">visible</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/pixel_period_ns" type="other">
+      <obj_property name="ElementShortName">pixel_period_ns</obj_property>
+      <obj_property name="ObjectShortName">pixel_period_ns</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/hsync_period_us" type="other">
+      <obj_property name="ElementShortName">hsync_period_us</obj_property>
+      <obj_property name="ObjectShortName">hsync_period_us</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vsync_period_ms" type="other">
+      <obj_property name="ElementShortName">vsync_period_ms</obj_property>
+      <obj_property name="ObjectShortName">vsync_period_ms</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/pixel_clk_MHz" type="other">
+      <obj_property name="ElementShortName">pixel_clk_MHz</obj_property>
+      <obj_property name="ObjectShortName">pixel_clk_MHz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/hsync_kHz" type="other">
+      <obj_property name="ElementShortName">hsync_kHz</obj_property>
+      <obj_property name="ObjectShortName">hsync_kHz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vsync_Hz" type="other">
+      <obj_property name="ElementShortName">vsync_Hz</obj_property>
+      <obj_property name="ObjectShortName">vsync_Hz</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/t_clk" type="other">
+      <obj_property name="ElementShortName">t_clk</obj_property>
+      <obj_property name="ObjectShortName">t_clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/t_hs" type="other">
+      <obj_property name="ElementShortName">t_hs</obj_property>
+      <obj_property name="ObjectShortName">t_hs</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/t_vs" type="other">
+      <obj_property name="ElementShortName">t_vs</obj_property>
+      <obj_property name="ObjectShortName">t_vs</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/pix_min_ns" type="other">
+      <obj_property name="ElementShortName">pix_min_ns</obj_property>
+      <obj_property name="ObjectShortName">pix_min_ns</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/pix_max_ns" type="other">
+      <obj_property name="ElementShortName">pix_max_ns</obj_property>
+      <obj_property name="ObjectShortName">pix_max_ns</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_hs" type="array">
+      <obj_property name="ElementShortName">n_hs[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_hs[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_vs" type="array">
+      <obj_property name="ElementShortName">n_vs[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_vs[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/hs_q" type="logic">
+      <obj_property name="ElementShortName">hs_q</obj_property>
+      <obj_property name="ObjectShortName">hs_q</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vs_q" type="logic">
+      <obj_property name="ElementShortName">vs_q</obj_property>
+      <obj_property name="ObjectShortName">vs_q</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vis_q" type="logic">
+      <obj_property name="ElementShortName">vis_q</obj_property>
+      <obj_property name="ObjectShortName">vis_q</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/clk_n" type="array">
+      <obj_property name="ElementShortName">clk_n[31:0]</obj_property>
+      <obj_property name="ObjectShortName">clk_n[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/h_pos" type="array">
+      <obj_property name="ElementShortName">h_pos[31:0]</obj_property>
+      <obj_property name="ObjectShortName">h_pos[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/line_no" type="array">
+      <obj_property name="ElementShortName">line_no[31:0]</obj_property>
+      <obj_property name="ObjectShortName">line_no[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_hs_fall" type="array">
+      <obj_property name="ElementShortName">n_hs_fall[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_hs_fall[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_hs_rise" type="array">
+      <obj_property name="ElementShortName">n_hs_rise[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_hs_rise[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_vis_start" type="array">
+      <obj_property name="ElementShortName">n_vis_start[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_vis_start[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_vis_end" type="array">
+      <obj_property name="ElementShortName">n_vis_end[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_vis_end[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/h_total" type="array">
+      <obj_property name="ElementShortName">h_total[31:0]</obj_property>
+      <obj_property name="ObjectShortName">h_total[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/h_sync" type="array">
+      <obj_property name="ElementShortName">h_sync[31:0]</obj_property>
+      <obj_property name="ObjectShortName">h_sync[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/h_back" type="array">
+      <obj_property name="ElementShortName">h_back[31:0]</obj_property>
+      <obj_property name="ObjectShortName">h_back[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/h_active" type="array">
+      <obj_property name="ElementShortName">h_active[31:0]</obj_property>
+      <obj_property name="ObjectShortName">h_active[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/h_front" type="array">
+      <obj_property name="ElementShortName">h_front[31:0]</obj_property>
+      <obj_property name="ObjectShortName">h_front[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/h_errors" type="array">
+      <obj_property name="ElementShortName">h_errors[31:0]</obj_property>
+      <obj_property name="ObjectShortName">h_errors[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/lines_checked" type="array">
+      <obj_property name="ElementShortName">lines_checked[31:0]</obj_property>
+      <obj_property name="ObjectShortName">lines_checked[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_vs_fall" type="array">
+      <obj_property name="ElementShortName">n_vs_fall[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_vs_fall[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_vs_rise" type="array">
+      <obj_property name="ElementShortName">n_vs_rise[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_vs_rise[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_first_vis" type="array">
+      <obj_property name="ElementShortName">n_first_vis[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_first_vis[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/n_last_vis_end" type="array">
+      <obj_property name="ElementShortName">n_last_vis_end[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n_last_vis_end[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/v_total" type="array">
+      <obj_property name="ElementShortName">v_total[31:0]</obj_property>
+      <obj_property name="ObjectShortName">v_total[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/v_sync" type="array">
+      <obj_property name="ElementShortName">v_sync[31:0]</obj_property>
+      <obj_property name="ObjectShortName">v_sync[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/v_back" type="array">
+      <obj_property name="ElementShortName">v_back[31:0]</obj_property>
+      <obj_property name="ObjectShortName">v_back[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/v_active" type="array">
+      <obj_property name="ElementShortName">v_active[31:0]</obj_property>
+      <obj_property name="ObjectShortName">v_active[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/v_front" type="array">
+      <obj_property name="ElementShortName">v_front[31:0]</obj_property>
+      <obj_property name="ObjectShortName">v_front[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/vis_lines" type="array">
+      <obj_property name="ElementShortName">vis_lines[31:0]</obj_property>
+      <obj_property name="ObjectShortName">vis_lines[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/frames_measured" type="array">
+      <obj_property name="ElementShortName">frames_measured[31:0]</obj_property>
+      <obj_property name="ObjectShortName">frames_measured[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/v_errors" type="array">
+      <obj_property name="ElementShortName">v_errors[31:0]</obj_property>
+      <obj_property name="ObjectShortName">v_errors[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/blank_errors" type="array">
+      <obj_property name="ElementShortName">blank_errors[31:0]</obj_property>
+      <obj_property name="ObjectShortName">blank_errors[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/line_has_vis" type="logic">
+      <obj_property name="ElementShortName">line_has_vis</obj_property>
+      <obj_property name="ObjectShortName">line_has_vis</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/first_vis_seen" type="logic">
+      <obj_property name="ElementShortName">first_vis_seen</obj_property>
+      <obj_property name="ObjectShortName">first_vis_seen</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/errors" type="array">
+      <obj_property name="ElementShortName">errors[31:0]</obj_property>
+      <obj_property name="ObjectShortName">errors[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_vga/dev" type="other">
+      <obj_property name="ElementShortName">dev</obj_property>
+      <obj_property name="ObjectShortName">dev</obj_property>
+   </wvobject>
+</wave_config>

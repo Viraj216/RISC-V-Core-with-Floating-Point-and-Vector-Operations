@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_pipeline_behav.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_pipeline" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+      <ZoomStartTime time="0.000000 us"></ZoomStartTime>
+      <ZoomEndTime time="677.080001 us"></ZoomEndTime>
+      <Cursor1Time time="677.080000 us"></Cursor1Time>
+   </zoom_setting>
+   <column_width_setting>
+      <NameColumnWidth column_width="404"></NameColumnWidth>
+      <ValueColumnWidth column_width="190"></ValueColumnWidth>
+   </column_width_setting>
+   <WVObjectSize size="30" />
+   <wvobject fp_name="/tb_pipeline/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/reset" type="logic">
+      <obj_property name="ElementShortName">reset</obj_property>
+      <obj_property name="ObjectShortName">reset</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/imem_addr" type="array">
+      <obj_property name="ElementShortName">imem_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">imem_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/imem_rdata" type="array">
+      <obj_property name="ElementShortName">imem_rdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">imem_rdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/mem_addr" type="array">
+      <obj_property name="ElementShortName">mem_addr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_addr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/mem_rdata" type="array">
+      <obj_property name="ElementShortName">mem_rdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_rdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/mem_wdata" type="array">
+      <obj_property name="ElementShortName">mem_wdata[31:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_wdata[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/imem_en" type="logic">
+      <obj_property name="ElementShortName">imem_en</obj_property>
+      <obj_property name="ObjectShortName">imem_en</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/mem_read_signal" type="logic">
+      <obj_property name="ElementShortName">mem_read_signal</obj_property>
+      <obj_property name="ObjectShortName">mem_read_signal</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/halted" type="logic">
+      <obj_property name="ElementShortName">halted</obj_property>
+      <obj_property name="ObjectShortName">halted</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/mem_wmask" type="array">
+      <obj_property name="ElementShortName">mem_wmask[3:0]</obj_property>
+      <obj_property name="ObjectShortName">mem_wmask[3:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/test_name" type="array">
+      <obj_property name="ElementShortName">test_name[255:0]</obj_property>
+      <obj_property name="ObjectShortName">test_name[255:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/test_index" type="array">
+      <obj_property name="ElementShortName">test_index[31:0]</obj_property>
+      <obj_property name="ObjectShortName">test_index[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/tests_passed" type="array">
+      <obj_property name="ElementShortName">tests_passed[31:0]</obj_property>
+      <obj_property name="ObjectShortName">tests_passed[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/tests_failed" type="array">
+      <obj_property name="ElementShortName">tests_failed[31:0]</obj_property>
+      <obj_property name="ObjectShortName">tests_failed[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/test_cycles" type="array">
+      <obj_property name="ElementShortName">test_cycles[31:0]</obj_property>
+      <obj_property name="ObjectShortName">test_cycles[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/total_cycles" type="array">
+      <obj_property name="ElementShortName">total_cycles[31:0]</obj_property>
+      <obj_property name="ObjectShortName">total_cycles[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/total_instr" type="array">
+      <obj_property name="ElementShortName">total_instr[31:0]</obj_property>
+      <obj_property name="ObjectShortName">total_instr[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/test_running" type="logic">
+      <obj_property name="ElementShortName">test_running</obj_property>
+      <obj_property name="ObjectShortName">test_running</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/gp" type="array">
+      <obj_property name="ElementShortName">gp[31:0]</obj_property>
+      <obj_property name="ObjectShortName">gp[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/i" type="array">
+      <obj_property name="ElementShortName">i[31:0]</obj_property>
+      <obj_property name="ObjectShortName">i[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/base" type="array">
+      <obj_property name="ElementShortName">base[31:0]</obj_property>
+      <obj_property name="ObjectShortName">base[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/size" type="array">
+      <obj_property name="ElementShortName">size[31:0]</obj_property>
+      <obj_property name="ObjectShortName">size[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/n" type="array">
+      <obj_property name="ElementShortName">n[31:0]</obj_property>
+      <obj_property name="ObjectShortName">n[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/SUITE_FILE" type="array">
+      <obj_property name="ElementShortName">SUITE_FILE[119:0]</obj_property>
+      <obj_property name="ObjectShortName">SUITE_FILE[119:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/SLOT_WORDS" type="array">
+      <obj_property name="ElementShortName">SLOT_WORDS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">SLOT_WORDS[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/HDR_WORDS" type="array">
+      <obj_property name="ElementShortName">HDR_WORDS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">HDR_WORDS[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/MAX_TESTS" type="array">
+      <obj_property name="ElementShortName">MAX_TESTS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">MAX_TESTS[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/RAM_WORDS" type="array">
+      <obj_property name="ElementShortName">RAM_WORDS[31:0]</obj_property>
+      <obj_property name="ObjectShortName">RAM_WORDS[31:0]</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_pipeline/TIMEOUT" type="array">
+      <obj_property name="ElementShortName">TIMEOUT[31:0]</obj_property>
+      <obj_property name="ObjectShortName">TIMEOUT[31:0]</obj_property>
+   </wvobject>
+</wave_config>

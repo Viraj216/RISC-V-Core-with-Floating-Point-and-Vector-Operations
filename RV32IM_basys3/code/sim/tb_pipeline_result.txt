@@ -1,0 +1,56 @@
+Time resolution is 1 ps
+riscv-tests on the stand-alone pipeline (rv32ui + rv32um)
+---------------------------------------------------------------
+PASS  rv32ui-add                           448 clocks,    426 instructions
+PASS  rv32ui-addi                          216 clocks,    203 instructions
+PASS  rv32ui-and                           468 clocks,    446 instructions
+PASS  rv32ui-andi                          172 clocks,    159 instructions
+PASS  rv32ui-auipc                          29 clocks,     20 instructions
+PASS  rv32ui-beq                           285 clocks,    252 instructions
+PASS  rv32ui-bge                           312 clocks,    270 instructions
+PASS  rv32ui-bgeu                          337 clocks,    295 instructions
+PASS  rv32ui-blt                           285 clocks,    252 instructions
+PASS  rv32ui-bltu                          310 clocks,    277 instructions
+PASS  rv32ui-bne                           287 clocks,    252 instructions
+PASS  rv32ui-fence_i                       370 clocks,    260 instructions
+PASS  rv32ui-jal                            25 clocks,     16 instructions
+PASS  rv32ui-jalr                           95 clocks,     76 instructions
+PASS  rv32ui-lb                            229 clocks,    214 instructions
+PASS  rv32ui-lbu                           229 clocks,    214 instructions
+PASS  rv32ui-ld_st                        1075 clocks,    924 instructions
+PASS  rv32ui-lh                            245 clocks,    230 instructions
+PASS  rv32ui-lhu                           254 clocks,    239 instructions
+PASS  rv32ui-lui                            33 clocks,     26 instructions
+PASS  rv32ui-lw                            259 clocks,    244 instructions
+PASS  rv32ui-or                            471 clocks,    449 instructions
+PASS  rv32ui-ori                           179 clocks,    166 instructions
+PASS  rv32ui-sb                            442 clocks,    415 instructions
+PASS  rv32ui-sh                            495 clocks,    468 instructions
+PASS  rv32ui-simple                          8 clocks,      2 instructions
+PASS  rv32ui-sll                           476 clocks,    454 instructions
+PASS  rv32ui-slli                          215 clocks,    202 instructions
+PASS  rv32ui-slt                           442 clocks,    420 instructions
+PASS  rv32ui-slti                          211 clocks,    198 instructions
+PASS  rv32ui-sltiu                         211 clocks,    198 instructions
+PASS  rv32ui-sltu                          442 clocks,    420 instructions
+PASS  rv32ui-sra                           495 clocks,    473 instructions
+PASS  rv32ui-srai                          230 clocks,    217 instructions
+PASS  rv32ui-srl                           489 clocks,    467 instructions
+PASS  rv32ui-srli                          224 clocks,    211 instructions
+PASS  rv32ui-st_ld                         451 clocks,    444 instructions
+PASS  rv32ui-sub                           440 clocks,    418 instructions
+PASS  rv32ui-sw                            502 clocks,    475 instructions
+PASS  rv32ui-xor                           470 clocks,    448 instructions
+PASS  rv32ui-xori                          181 clocks,    168 instructions
+PASS  rv32um-div                           370 clocks,     57 instructions
+PASS  rv32um-divu                          371 clocks,     58 instructions
+PASS  rv32um-mul                           544 clocks,    420 instructions
+PASS  rv32um-mulh                          540 clocks,    420 instructions
+PASS  rv32um-mulhsu                        540 clocks,    420 instructions
+PASS  rv32um-mulhu                         540 clocks,    420 instructions
+PASS  rv32um-rem                           370 clocks,     57 instructions
+PASS  rv32um-remu                          370 clocks,     57 instructions
+---------------------------------------------------------------
+49 tests: 49 passed, 0 failed    (16682 clocks, 13917 instructions)
+ALL TESTS PASSED
+$finish called at time : 677080 ns : File "C:/Users/irisc/Documents/RV32IM_basys3/code/sim/tb_pipeline.v" Line 133
